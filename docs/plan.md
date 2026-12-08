@@ -2,13 +2,13 @@
 
 ## 需求
 
-不是手工工作台，而是自动化工作流：用户只配置一次 AppID / AppSecret，并用 dsh 内置浏览器扫码登录公众号；插件按「闲章慢读」现有流程自动写下一篇并建草稿。手动粘贴 Cookie 仅作兜底。
+不是手工工作台，而是自动化工作流：用户只配置一次 AppID / AppSecret，并用 dsh 内置浏览器扫码登录公众号；插件按「[BRAND]」现有流程自动写下一篇并建草稿。手动粘贴 Cookie 仅作兜底。
 
 ## 形态
 
 - `bundle-client`
 - Node half：`lib/index.js`，`/dsh-wechat-writer/*` 路由 + DSH 技能/工具注册 + 每日定时
-- Client half：`lib/client.js`，左侧栏「公众号自动写手」（配置/进度/预览，UI 不变）；另在 DSH 左侧「工作区」注册 `~/.dsh/wechat-writer/workspace`（显示名「闲章慢读」），会话记录写在 `workspace/会话/`
+- Client half：`lib/client.js`，左侧栏「公众号自动写手」（配置/进度/预览，UI 不变）；另在 DSH 左侧「工作区」注册 `~/.dsh/wechat-writer/workspace`（显示名「[BRAND]」），会话记录写在 `workspace/会话/`
 - `lib/image_tool.py`：本机 Python/Pillow 裁封面、转 JPG
 
 ## 自动流水线

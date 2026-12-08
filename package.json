@@ -1,7 +1,7 @@
 {
   "name": "dsh-wechat-writer",
-  "version": "0.8.6",
-  "description": "公众号自动写手：配置一次 AppID/AppSecret 和公众号登录态，自动选题、写稿、去 AI 味、配图、排版并建草稿",
+  "version": "0.8.7",
+  "description": "WeChat official-account auto writer plugin for DSH: configure AppID/AppSecret once, log in by QR scan, then draft topics, write, source stills, lay out and create WeChat drafts - with a human preview gate before anything is pushed.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -28,5 +28,9 @@
   "engines": {
     "node": ">=22"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/winston-hoo/dsh-wechat-writer.git"
+  }
 }

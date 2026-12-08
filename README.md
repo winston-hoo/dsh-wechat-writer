@@ -4,12 +4,14 @@ DSH 左侧栏「公众号自动写手」插件。配置一次 AppID / AppSecret�
 
 1. 读公众号已发文章，避免人物和角度重复
 2. 选题，给出一个反常识判断
-3. 按「闲章慢读」文风写 1700 到 2300 字
+3. 按「[BRAND]」文风写 1700 到 2300 字
 4. 自动去 AI 味，命中硬规则就重写
 5. 找官方剧照和封面，检查公众号排版
-6. 上传图片，调用 `draft/add` 建草稿
+6. 把排版预览交给你审核，**你点头之后**才上传图片，调用 `draft/add` 建草稿
 
 只建草稿，不群发。草稿进公众号草稿箱，发之前你自己看一眼。
+
+`wechat_writer_draft` 带一道人工审核门禁：不传 `approved: true` 直接拒绝，只回预览地址。所以「排版好」不等于「进后台」，中间一定要有人看过预览。
 
 ## 安装
 
@@ -64,11 +66,12 @@ AppID / AppSecret 保存在本机 `~/.dsh/wechat-writer/config.json`。浏览器
 
 配置界面保持原样。插件会在 DSH 左侧「工作区」里注册一个目录：
 
-`~/.dsh/wechat-writer/workspace`，显示名「闲章慢读」。
+`~/.dsh/wechat-writer/workspace`，显示名「[BRAND]」。
 
 - 插件注册一个 DSH 技能 `wechat-writer`，选题、写稿、排版、建草稿都在工作区会话里由 agent 驱动。
 - 工具只做确定性动作：
-  `wechat_writer_prepare`（读已发标题）→ `wechat_writer_save`（保存 agent 写好的正文）→ `wechat_writer_layout`（找图排版）→ `wechat_writer_draft`（建草稿）。
+  `wechat_writer_prepare`（读已发标题）→ `wechat_writer_save`（保存 agent 写好的正文）→ `wechat_writer_layout`（找图排版）→ `wechat_writer_draft`（建草稿，必须传 `approved: true`）。
+- 排版完 agent 会把预览发给你并停下等你。你说「可以建草稿」，它才带着 `approved: true` 调 `wechat_writer_draft`；要改就先重存再重排。
 - 选题和正文由 agent 自己完成，插件不再直接调模型，也不直接写会话日志。
 - 你可以在会话里直接说「选第 2 个」「不要写太狠」，agent 按你的要求继续。
 - 面板只负责配置、进度和预览；「开始写下一篇」会把任务交给工作区会话。
@@ -81,6 +84,13 @@ AppID / AppSecret 保存在本机 `~/.dsh/wechat-writer/config.json`。浏览器
 - 勾选「每天自动写一篇」并设时间：DSH 开着时，到点向工作区会话投任务。
 - 跑的过程会显示七个步骤和日志；可以随时停止。
 - 跑完在面板上能预览正文，也能直接跳公众号草稿箱。
+- 选题阶段插件会直接把候选列出来等你选，不再自己替你挑，也不会在后台重复生成。
+
+## 从 0.8.6 到 0.8.7 修了什么
+
+- 选题候选项为空时，不再把「候选（0 个）」写进会话日志，也不再重复跑一遍选题
+- `wechat_writer_draft` 增加人工审核门禁（`approved` 参数 + `run.approvedDraft` 状态位），未审核直接拒绝
+- 技能流程同步改成「排版 → 等你审核 → 建草稿」
 
 ## 依赖
 
