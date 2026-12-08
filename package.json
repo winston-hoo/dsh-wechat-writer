@@ -1,6 +1,6 @@
 {
   "name": "dsh-wechat-writer",
-  "version": "0.8.7",
+  "version": "0.8.8",
   "description": "WeChat official-account auto writer plugin for DSH: configure AppID/AppSecret once, log in by QR scan, then draft topics, write, source stills, lay out and create WeChat drafts - with a human preview gate before anything is pushed.",
   "type": "module",
   "main": "lib/index.js",

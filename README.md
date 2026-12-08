@@ -4,7 +4,7 @@ DSH 左侧栏「公众号自动写手」插件。配置一次 AppID / AppSecret�
 
 1. 读公众号已发文章，避免人物和角度重复
 2. 选题，给出一个反常识判断
-3. 按「[BRAND]」文风写 1700 到 2300 字
+3. 按「某某读史」文风写 1700 到 2300 字
 4. 自动去 AI 味，命中硬规则就重写
 5. 找官方剧照和封面，检查公众号排版
 6. 把排版预览交给你审核，**你点头之后**才上传图片，调用 `draft/add` 建草稿
@@ -66,7 +66,7 @@ AppID / AppSecret 保存在本机 `~/.dsh/wechat-writer/config.json`。浏览器
 
 配置界面保持原样。插件会在 DSH 左侧「工作区」里注册一个目录：
 
-`~/.dsh/wechat-writer/workspace`，显示名「[BRAND]」。
+`~/.dsh/wechat-writer/workspace`，显示名「某某读史」。
 
 - 插件注册一个 DSH 技能 `wechat-writer`，选题、写稿、排版、建草稿都在工作区会话里由 agent 驱动。
 - 工具只做确定性动作：
